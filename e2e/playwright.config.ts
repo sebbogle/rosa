@@ -15,7 +15,7 @@ export default defineConfig({
   },
   use: {
     baseURL: ROSA,
-    channel: 'chrome',
+    channel: 'chromium',
     trace: 'retain-on-failure',
   },
   projects: [
