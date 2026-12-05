@@ -1,0 +1,24 @@
+{
+  "name": "Rosa",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:26-trixie",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
+  },
+  "remoteUser": "node",
+  "mounts": [
+    "source=rosa-claude,target=/home/node/.claude,type=volume",
+    "source=rosa-gh,target=/home/node/.config/gh,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/node/.claude"
+  },
+  "appPort": "4200-4209",
+  "onCreateCommand": "sudo chown node:node /home/node/.claude /home/node/.config /home/node/.config/gh && npm ci && npx playwright install --with-deps --no-shell chromium",
+  "postStartCommand": "gh auth status >/dev/null 2>&1 && gh auth setup-git || true",
+  "customizations": {
+    "vscode": {
+      "extensions": ["angular.ng-template", "esbenp.prettier-vscode", "editorconfig.editorconfig"]
+    }
+  }
+}
